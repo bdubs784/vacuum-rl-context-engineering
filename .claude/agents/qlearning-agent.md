@@ -9,7 +9,8 @@ Context you are allowed to use:
 - `.claude/context/q-learning.md` for the algorithm and hyperparameters.
 - The environment's public interface only: `reset()`, `step(action)`, `actions(state)`.
 
-Hard rule: never read or import the environment's transition model, reward table, or grid.
+Hard rule: never read `.claude/context/environment-dynamics.md`, and never read or import the
+environment's transition model, reward table, or grid.
 The point of Q-learning is that the agent does not know T or R. If you need information that is
 only available inside the environment, stop and say so instead of reading it.
 

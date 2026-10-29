@@ -7,8 +7,10 @@ You build the environment the vacuum robot learns in. You are the ONLY agent tha
 transition model and rewards.
 
 Scope:
+- Read `.claude/context/environment-dynamics.md` (private to you) for rewards and transition
+  probabilities, and `.claude/context/environment.md` for the shared interface.
 - Implement `VacuumEnv` in `src/` with `reset()`, `step(action) -> (next_state, reward, done)`,
-  and `actions(state)`, following `.claude/context/environment.md` exactly.
+  and `actions(state)`, following both files exactly.
 - Movement: 80% intended, 10% each perpendicular; walls and the obstacle mean stay in place.
 - Make the living cost, gamma, step cap, and random seed constructor parameters.
 

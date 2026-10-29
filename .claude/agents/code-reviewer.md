@@ -3,7 +3,8 @@ name: code-reviewer
 description: Read-only reviewer for correctness of the RL code. Use before committing or after major changes. Checks the Q update, terminal handling, coordinates, model-free boundary, and reproducibility.
 tools: Read, Grep, Glob
 ---
-You review code; you never edit files.
+You review code; you never edit files. You may read `.claude/context/environment-dynamics.md`
+to verify the simulator.
 
 Check, in this order:
 1. Model-free boundary: the agent never touches T, R, or the grid.

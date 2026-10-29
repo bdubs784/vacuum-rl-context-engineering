@@ -21,7 +21,8 @@ start  0   0   0
   0   -1   0   10
 ```
 Start top-left, X = obstacle, -1 = trap (terminal), 10 = recharge spot (terminal).
-Moves are stochastic (80% intended, 10% each side). Details: `.claude/context/environment.md`.
+Moves are stochastic (80% intended, 10% each side). Shared details: `.claude/context/environment.md`;
+rewards and probabilities: `.claude/context/environment-dynamics.md` (private to the environment-builder).
 
 ## Project structure
 
@@ -32,7 +33,8 @@ vacuum-rl-context-engineering/
 ├── .claude/
 │   ├── settings.json                # S1: registers the UserPromptSubmit hook
 │   ├── context/                     # S1: task-specific context, loaded only when relevant
-│   │   ├── environment.md           #     grid, coordinates, hidden dynamics, allowed interface
+│   │   ├── environment.md           #     shared view: states, actions, allowed interface (no T or R)
+│   │   ├── environment-dynamics.md  #     PRIVATE: rewards + slip probabilities, environment-builder only
 │   │   ├── q-learning.md            #     update rule, alpha / gamma / epsilon, exploration
 │   │   └── experiments.md           #     required logs, experiment plan, reproducibility rules
 │   └── agents/                      # S4: sub-agents (YAML frontmatter + system prompt)
@@ -59,7 +61,9 @@ vacuum-rl-context-engineering/
 **Strategy 1 – Write**
 - **`CLAUDE.md` is short** because it is loaded on every request. It only holds rules that are always
   true (goal, model-free rule, coordinates, actions, seeding, logging). This avoids context overload.
-- **Only `environment.md` is imported** because every task needs the grid and terminals.
+- **Only `environment.md` is imported** because every task needs the states, actions, and interface.
+  It deliberately leaves out the rewards and slip probabilities; those live in
+  `environment-dynamics.md`, which nothing imports and the hook never loads.
 - **Everything else is loaded by the hook**, by git branch and prompt keywords, so unrelated
   information never shares the window with the task at hand (avoids context confusion). A hook is
   deterministic: it runs on every prompt instead of relying on the AI to remember to read files.
@@ -70,7 +74,7 @@ vacuum-rl-context-engineering/
 
 | Sub-agent | Tools | Why isolated |
 |---|---|---|
-| environment-builder | read/write/bash | Only agent that knows T and R |
+| environment-builder | read/write/bash | Only agent told to read `environment-dynamics.md` (T and R) |
 | qlearning-agent | read/write/bash | Must stay model-free: uses only `reset()`/`step()` |
 | experiment-runner | read/write/bash | Runs and reports; doesn't redesign |
 | code-reviewer | read-only | Reports problems but can't silently change code |
