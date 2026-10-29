@@ -1,4 +1,4 @@
-# Q-Learning Reference (from RL lectures L1/L2)
+# Q-Learning Reference
 
 Q-learning is **sample-based Q-value iteration**: it learns Q(s, a) from experienced
 transitions without knowing T or R.
