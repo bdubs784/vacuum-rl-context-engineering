@@ -30,6 +30,7 @@ rewards and probabilities: `.claude/context/environment-dynamics.md` (private to
 vacuum-rl-context-engineering/
 ├── CLAUDE.md                        # S1: project memory – always-loaded rules; @imports environment.md
 ├── README.md                        # this file
+├── Agent-Workflow.md                # S4: each sub-agent's responsibilities
 ├── .claude/
 │   ├── settings.json                # S1: registers the UserPromptSubmit hook
 │   ├── context/                     # S1: task-specific context, loaded only when relevant
