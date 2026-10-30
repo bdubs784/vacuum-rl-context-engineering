@@ -7,8 +7,8 @@ for a vacuum robot that must find its recharge spot on a 4x4 grid **without know
 model (T) or rewards (R)**. The Q-learning code comes in a later lab. This lab sets up the context
 the agent will work with, using two context engineering strategies:
 
-- **Strategy 1 – Write (persistent memory):** `CLAUDE.md`, an `@` import, and a `UserPromptSubmit`
-  hook that injects task-specific context files on demand.
+- **Strategy 1 – Write (persistent memory):** `CLAUDE.md`, an `@` import, a `UserPromptSubmit`
+  hook that injects task-specific context files on demand, and a skill for a longer procedure.
 - **Strategy 4 – Isolate (sub-agents):** four specialized sub-agents, each with a restricted scope
   and tool set.
 
@@ -37,6 +37,9 @@ vacuum-rl-context-engineering/
 │   │   ├── environment-dynamics.md  #     PRIVATE: rewards + slip probabilities, environment-builder only
 │   │   ├── q-learning.md            #     update rule, alpha / gamma / epsilon, exploration
 │   │   └── experiments.md           #     required logs, experiment plan, reproducibility rules
+│   ├── skills/
+│   │   └── implement-qlearning/
+│   │       └── SKILL.md             # S1: build/train procedure, loaded only when needed
 │   └── agents/                      # S4: sub-agents (YAML frontmatter + system prompt)
 │       ├── environment-builder.md   #     builds the simulator; only agent that knows T and R
 │       ├── qlearning-agent.md       #     implements Q-learning through reset/step only
@@ -67,8 +70,11 @@ vacuum-rl-context-engineering/
 - **Everything else is loaded by the hook**, by git branch and prompt keywords, so unrelated
   information never shares the window with the task at hand (avoids context confusion). A hook is
   deterministic: it runs on every prompt instead of relying on the AI to remember to read files.
-- **No duplicate context:** the script never appends to `CLAUDE.md`; it prints each selected file at
-  most once per prompt, so the context cannot bloat over time.
+- **No duplicate context:** the script never appends to `CLAUDE.md`; it only prints, and each selected
+  file at most once per prompt, so `CLAUDE.md` never grows over time.
+- **A skill for the longer procedure:** `implement-qlearning` holds the step-by-step build/train plan.
+  Claude only sees its one-line description until a task matches, then loads the full steps,
+  which hand each step to the matching sub-agent.
 
 **Strategy 4 – Isolate**
 

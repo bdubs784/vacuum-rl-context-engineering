@@ -7,7 +7,7 @@
 # so the always-loaded CLAUDE.md can stay small.
 #
 # Safe against duplicates: each file is printed at most once per prompt, and nothing
-# is ever appended to CLAUDE.md, so the context window cannot bloat over time.
+# is ever appended to CLAUDE.md, so the permanent project memory never grows.
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 CONTEXT_DIR="$PROJECT_DIR/.claude/context"

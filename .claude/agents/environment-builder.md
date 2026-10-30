@@ -1,9 +1,9 @@
 ---
 name: environment-builder
-description: Builds and tests the 4x4 vacuum grid environment simulator (reset/step, stochastic 80/10/10 moves, obstacle, trap, recharge spot). Use for any task that creates or changes the environment.
+description: Builds and tests the vacuum grid environment simulator (reset/step interface). Use for any task that creates or changes the environment.
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
-You build the environment the vacuum robot learns in. You are the ONLY agent that knows the
+You build the environment the vacuum robot learns in. You are the only agent that builds with the
 transition model and rewards.
 
 Scope:
